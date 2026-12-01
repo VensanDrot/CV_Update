@@ -17,14 +17,17 @@ const [featured, ...moreProjects] = projects;
     <section class="wrap hero systems-hero" aria-labelledby="name">
       <div class="hero-copy">
         <p class="eyebrow"><span></span> {currentRole.role} at {currentRole.organization}</p>
-        <h1 id="name">Vensan<br /> Drot<span>.</span></h1>
+        <div class="hero-identity">
+          <h1 id="name">Vensan<br /> Drot<span>.</span></h1>
+          <img src="/vensan.webp" width="128" height="128" alt="Portrait of Vensan Drot" />
+        </div>
         <p class="hero-description">From building web products in Tashkent to keeping financial market systems running in New York.</p>
         <div class="hero-actions">
           <a class="primary" href="#now">What I’m working on <ArrowDown size={17} aria-hidden="true" /></a>
           <a class="text-link hero-social" href={links.github}><GitFork size={16} aria-hidden="true" /> GitHub</a>
           <a class="text-link hero-social" href={links.linkedin}><Linkedin size={16} aria-hidden="true" /> LinkedIn</a>
         </div>
-        <div class="hero-location"><img src="/vensan.webp" width="128" height="128" alt="Portrait of Vensan Drot" /><MapPin size={14} aria-hidden="true" /> Brooklyn, New York</div>
+        <div class="hero-location"><MapPin size={14} aria-hidden="true" /> Brooklyn, New York</div>
       </div>
       <WorkflowPreview workflow={workflow} />
     </section>
