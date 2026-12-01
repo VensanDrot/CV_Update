@@ -1,6 +1,7 @@
 ---
 import { ArrowLeft, ArrowUpRight } from 'lucide-react';
 import Site from '../../layouts/Site.astro';
+import ProjectPreview from '../../components/ProjectPreview.astro';
 import { projects } from '../../cv.js';
 
 export function getStaticPaths() {
@@ -16,7 +17,7 @@ const { project, next } = Astro.props;
   <article class="wrap case">
     <a class="text-link" href="/#work"><ArrowLeft size={17} aria-hidden="true" /> Selected work</a>
     <header class="case-head"><p class="eyebrow"><span></span> {project.category}</p><h1>{project.title}<span>.</span></h1><p>{project.summary}</p></header>
-    <div class:list={['project-art', 'case-art', project.color, project.id]} style={`view-transition-name: project-${project.id}`}><img src={`/${project.image}`} alt={`${project.title} portfolio image`} /></div>
+    <ProjectPreview project={project} />
     <div class="case-body">
       <div><h2>Overview</h2><p>{project.overview}</p><h2>My contributions</h2><ul>{project.contributions.map((item) => <li>{item}</li>)}</ul></div>
       <aside><h2>Stack</h2><ul class="chips">{project.stack.map((item) => <li>{item}</li>)}</ul>{project.url && <a class="text-link" href={project.url}>Visit website <ArrowUpRight size={16} aria-hidden="true" /></a>}</aside>

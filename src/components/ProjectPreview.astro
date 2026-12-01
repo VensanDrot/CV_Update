@@ -1,0 +1,25 @@
+---
+import { ArrowRight, Boxes, ChartNoAxesCombined, Files, PanelsTopLeft } from 'lucide-react';
+import '../styles/project-preview.css';
+const { project } = Astro.props;
+const icons = [PanelsTopLeft, Boxes, ChartNoAxesCombined, Files];
+---
+<figure class:list={['work-preview', project.color]} style={`view-transition-name: project-${project.id}`}>
+  {project.screenshot ? (
+    <div class="work-browser">
+      <div class="work-browser-bar" aria-hidden="true"><span></span><span></span><span></span><b>{project.screenshot.domain}</b></div>
+      <img src={`/${project.screenshot.file}`} width="1250" height="760" alt={project.screenshot.alt} loading="lazy" />
+    </div>
+  ) : (
+    <div class="work-blueprint">
+      <header><img src={`/${project.image}`} width="39" height="39" alt="" loading="lazy" /><strong>{project.preview.title}</strong></header>
+      <ol aria-label={project.preview.title}>
+        {project.preview.steps.map((step, index) => {
+          const Icon = icons[index];
+          return <li><Icon size={18} strokeWidth={1.7} aria-hidden="true" /><span>{step}</span>{index < project.preview.steps.length - 1 && <ArrowRight size={15} aria-hidden="true" />}</li>;
+        })}
+      </ol>
+    </div>
+  )}
+  <figcaption>{project.screenshot ? 'Public site preview' : 'Workflow illustration'}</figcaption>
+</figure>

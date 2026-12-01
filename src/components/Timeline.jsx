@@ -1,35 +1,35 @@
-import { ChevronDown, GraduationCap, MapPin } from 'lucide-react';
+import { ArrowUpRight, GraduationCap, MapPin } from 'lucide-react';
 
 export default function Timeline({ experience, education }) {
+  const journey = [...experience].sort((left, right) => right.start.localeCompare(left.start));
   return (
     <div className="timeline">
-      <ol className="route" aria-label="Employment history, most recent first">
-        {experience.map(({ organization, role, dates, place, detail }, index) => (
-          <li className="route-stop" data-appear="stop" key={organization}>
-            <div className="entry-meta">
-              <span className="entry-dates">{dates}</span>
-              <span className="entry-place"><MapPin size={14} aria-hidden="true" />{place}</span>
-            </div>
-            <span className="route-marker" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
-            <details open={index === 0 || undefined}>
-              <summary>
-                <span className="entry-title"><strong>{organization}</strong><span>{role}</span></span>
-                <ChevronDown className="entry-chevron" size={19} aria-hidden="true" />
-              </summary>
-              <div className="entry-detail"><p>{detail}</p></div>
-            </details>
-          </li>
-        ))}
+      <ol className="career-journey" aria-label="Career journey, most recent role first">
+        {journey.map(({ organization, role, dates, place, detail, start }, index) => {
+          const current = index === 0;
+          return (
+            <li className="journey-stop" data-current={current || undefined} data-appear="journey" key={organization} id={current ? 'current-role' : undefined}>
+              <span className="journey-marker" aria-hidden="true"><span /></span>
+              <div className="journey-waypoint">
+                <span>{start.slice(0, 4)}</span>
+                <p><MapPin size={14} aria-hidden="true" />{place}</p>
+              </div>
+              <article className="journey-story">
+                <p className="journey-dates">{dates}{current && <span>Current role</span>}</p>
+                <h3>{organization}</h3>
+                <p className="journey-role">{role}</p>
+                <p className="journey-detail">{detail}</p>
+                {current && <a href="#now">What I’m working on <ArrowUpRight size={15} aria-hidden="true" /></a>}
+              </article>
+            </li>
+          );
+        })}
       </ol>
-      <div id="education" className="route-education" data-appear>
-        <h3>Education</h3>
-        {education.map(({ organization, role, dates, detail }) => (
-          <article className="education" key={role}>
-            <GraduationCap size={24} aria-hidden="true" />
-            <div><strong>{organization}</strong><p>{role} · {detail}</p></div>
-            <span>{dates}</span>
-          </article>
-        ))}
+      <div id="education" className="career-education" data-appear>
+        <div><GraduationCap size={22} aria-hidden="true" /><h3>Education</h3></div>
+        <ul>{education.map(({ organization, role, dates, detail }) => (
+          <li key={role}><div><strong>{role}</strong><p>{organization} · {detail}</p></div><span className="education-dates">{dates}</span></li>
+        ))}</ul>
       </div>
     </div>
   );

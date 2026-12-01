@@ -27,8 +27,8 @@
 .systems-hero .primary { background: #a3f0da; color: #172a2a; }
 .systems-hero .primary:hover { background: #c4fbe9; }
 .systems-hero .text-link:hover { color: #a3f0da; }
-.hero-location { display: flex; align-items: center; gap: 7px; margin-top: 24px; color: #c9c8df; font-size: 13px; }
-.hero-location img { width: 36px; height: 36px; border: 1px solid #7777a1; border-radius: 50%; object-fit: cover; object-position: center 19%; background: #42466d; margin-right: 4px; }
+.hero-location { display: flex; align-items: center; gap: 8px; margin-top: 24px; color: #c9c8df; font-size: 13px; }
+.hero-location img { width: clamp(96px, 9vw, 128px); height: auto; aspect-ratio: 1; flex: none; border: 1px solid #7777a1; border-radius: 50%; object-fit: cover; background: #42466d; margin-right: 5px; }
 .hero-location svg { color: #a3f0da; }
 .workflow-preview {
   display: grid;

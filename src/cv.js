@@ -7,6 +7,7 @@ export const links = {
 
 export const currentRole = {
   organization: 'OTC Markets Group',
+  start: '2026-10',
   role: 'SRE/Linux Engineer',
   dates: 'Oct 2026 – Present',
   place: 'New York, US',
@@ -15,14 +16,14 @@ export const currentRole = {
 
 export const experience = [
   currentRole,
-  { organization: 'Xuron', role: 'Contract Software Engineer', dates: 'Apr 2025 – Oct 2026', place: 'New York, US · Remote', detail: 'Built analytics pipelines, Python/FastAPI and Node.js services, and role-specific dashboards. Integrated AI feedback and added access and login safeguards.' },
-  { organization: 'JUVA', role: 'Contract Software Engineer', dates: 'Aug 2025 – Dec 2025', place: 'Uzbekistan · Remote', detail: 'Built an e-commerce backend in Node.js, TypeScript, and PostgreSQL. Integrated subscriptions, recurring payments, delivery, and real-time order updates.' },
-  { organization: 'JOWI', role: 'Contract Frontend Engineer', dates: 'Dec 2024 – Mar 2025', place: 'Singapore · Remote', detail: 'Built an admin portal, a business website, and an employee platform for the academy. Integrated APIs for course management, tests, and exams.' },
-  { organization: 'Ichanki', role: 'Contract Frontend Software Engineer', dates: 'Mar 2024 – Jul 2024', place: 'Tashkent, Uzbekistan', detail: 'Built the responsive storefront and CRM, integrated backend APIs, and improved the order-processing workflow.' },
-  { organization: 'GMNY Construction', role: 'Software Engineer', dates: 'Feb 2024 – Mar 2025', place: 'Brooklyn, NY', detail: 'Built an internal CRM with case management, Google Drive uploads, PDF exports, and scheduled database backups.' },
-  { organization: 'Centrum Air', role: 'Contract Frontend Software Engineer', dates: 'Jul 2023 – Dec 2023', place: 'Tashkent, Uzbekistan', detail: 'Helped build the airline website, adding locale-aware routing and connecting the frontend to backend services.' },
-  { organization: 'HydratioNation IV', role: 'Contract Full Stack Software Engineer', dates: 'Jun 2023 – Aug 2023', place: 'Baltimore, MD', detail: 'Built the customer-facing website and its admin tools, including a CRM and automated email.' },
-  { organization: 'AlifTech UZB', role: 'Frontend Software Engineer', dates: 'Jun 2021 – Apr 2023', place: 'Tashkent, Uzbekistan', detail: 'Developed web interfaces across several projects and collaborated with backend engineers and project managers on delivery and performance.' },
+  { organization: 'Xuron', start: '2025-04', role: 'Contract Software Engineer', dates: 'Apr 2025 – Oct 2026', place: 'New York, US · Remote', detail: 'Built analytics pipelines, Python/FastAPI and Node.js services, and role-specific dashboards. Integrated AI feedback and added access and login safeguards.' },
+  { organization: 'JUVA', start: '2025-08', role: 'Contract Software Engineer', dates: 'Aug 2025 – Dec 2025', place: 'Uzbekistan · Remote', detail: 'Built an e-commerce backend in Node.js, TypeScript, and PostgreSQL. Integrated subscriptions, recurring payments, delivery, and real-time order updates.' },
+  { organization: 'JOWI', start: '2024-12', role: 'Contract Frontend Engineer', dates: 'Dec 2024 – Mar 2025', place: 'Singapore · Remote', detail: 'Built an admin portal, a business website, and an employee platform for the academy. Integrated APIs for course management, tests, and exams.' },
+  { organization: 'Ichanki', start: '2024-03', role: 'Contract Frontend Software Engineer', dates: 'Mar 2024 – Jul 2024', place: 'Tashkent, Uzbekistan', detail: 'Built the responsive storefront and CRM, integrated backend APIs, and improved the order-processing workflow.' },
+  { organization: 'GMNY Construction', start: '2024-02', role: 'Software Engineer', dates: 'Feb 2024 – Mar 2025', place: 'Brooklyn, NY', detail: 'Built an internal CRM with case management, Google Drive uploads, PDF exports, and scheduled database backups.' },
+  { organization: 'Centrum Air', start: '2023-07', role: 'Contract Frontend Software Engineer', dates: 'Jul 2023 – Dec 2023', place: 'Tashkent, Uzbekistan', detail: 'Helped build the airline website, adding locale-aware routing and connecting the frontend to backend services.' },
+  { organization: 'HydratioNation IV', start: '2023-06', role: 'Contract Full Stack Software Engineer', dates: 'Jun 2023 – Aug 2023', place: 'Baltimore, MD', detail: 'Built the customer-facing website and its admin tools, including a CRM and automated email.' },
+  { organization: 'AlifTech UZB', start: '2021-06', role: 'Frontend Software Engineer', dates: 'Jun 2021 – Apr 2023', place: 'Tashkent, Uzbekistan', detail: 'Developed web interfaces across several projects and collaborated with backend engineers and project managers on delivery and performance.' },
 ];
 
 export const education = [
@@ -33,6 +34,7 @@ export const education = [
 export const projects = [
   {
     id: 'xuron', title: 'Xuron', category: 'Healthcare AI', image: 'xuron.webp', color: 'lavender',
+    preview: { title: 'Clinical conversation analytics', steps: ['Simulated session', 'Process sessions', 'Generate AI feedback', 'Report by role'] },
     summary: 'Reporting and AI feedback for simulated clinical conversations.',
     overview: 'Xuron uses virtual patients to help clinicians practice conversations in a simulated setting. My work focused on what happens after a session, from processing its data to presenting feedback and reports.',
     contributions: ['Automated the cleanup and processing of session data from multiple services.', 'Built role-specific dashboards and real-time services with TypeScript, Next.js, Python/FastAPI, Node.js, and Socket.IO.', 'Integrated AI APIs to analyze conversations and generate feedback.'],
@@ -40,6 +42,7 @@ export const projects = [
   },
   {
     id: 'gmny-crm', title: 'GMNY CRM', category: 'Internal tools', image: 'gmny.webp', color: 'lime',
+    preview: { title: 'Construction case management', steps: ['Track cases', 'Upload case files', 'Export PDF reports'] },
     summary: 'One workspace for construction cases, client records, and documents.',
     overview: 'The CRM brings case tracking and document management together for GMNY Construction. The case-management redesign improved processing speed by 30%, as reported in my résumé.',
     contributions: ['Built the CRM and case workflow with TypeScript and Next.js.', 'Connected file uploads to designated Google Drive folders and added PDF exports.', 'Scheduled automated database snapshots to support backup and recovery.'],
@@ -47,6 +50,7 @@ export const projects = [
   },
   {
     id: 'ichanki', title: 'Ichanki', category: 'E-commerce', image: 'ichanki.webp', color: 'peach',
+    preview: { title: 'Storefront and order operations', steps: ['Browse storefront', 'Connect catalog APIs', 'Process orders in CRM'] },
     summary: 'A responsive storefront and CRM for an online retailer.',
     overview: 'Ichanki needed a storefront for shoppers and a CRM for the team processing their orders. Frontend improvements increased order-processing efficiency by 35%, as reported in my résumé.',
     contributions: ['Implemented the storefront and CRM across mobile and desktop.', 'Worked with the backend team to integrate APIs and improve data exchange.'],
@@ -54,6 +58,8 @@ export const projects = [
   },
   {
     id: 'centrum-air', title: 'Centrum Air', category: 'Travel', image: 'centrum.webp', color: 'blue',
+    screenshot: { file: 'centrum-preview.webp', domain: 'centrum-air.com', alt: 'Centrum Air public airline website' },
+    preview: { title: 'Airline site navigation', steps: ['Choose a language', 'Browse airline pages', 'Load content from APIs'] },
     summary: 'A multilingual web experience for an international airline.',
     overview: 'I worked with a frontend team on the Centrum Air website. The updated site made it easier for travelers to navigate and choose their language, with page loads 15% faster according to my résumé.',
     contributions: ['Built responsive pages with Next.js and React.', 'Implemented localized routing and connected pages to backend APIs.'],
@@ -61,6 +67,8 @@ export const projects = [
   },
   {
     id: 'hydrationation', title: 'HydratioNation IV', category: 'Client website', image: 'hydration.webp', color: 'blue',
+    screenshot: { file: 'hydration-preview.webp', domain: 'hydrationationiv.com', alt: 'HydratioNation IV public services website' },
+    preview: { title: 'Service website and admin tools', steps: ['Browse services', 'Manage customers in CRM', 'Send automated email'] },
     summary: 'A small-business launch site with a CRM and admin panel.',
     overview: 'HydratioNation IV needed a website to launch its hydration business, along with tools to manage customers and website content.',
     contributions: ['Built a responsive public website and custom CRM.', 'Added automated email with Nodemailer and an admin panel for website and product management.'],
