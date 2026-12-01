@@ -1,0 +1,26 @@
+---
+import { ArrowLeft, ArrowUpRight } from 'lucide-react';
+import Site from '../../layouts/Site.astro';
+import { projects } from '../../cv.js';
+
+export function getStaticPaths() {
+  return projects.map((project, index) => ({
+    params: { id: project.id },
+    props: { project, next: projects[(index + 1) % projects.length] },
+  }));
+}
+
+const { project, next } = Astro.props;
+---
+<Site title={`${project.title} | Vensan Drot`} description={project.summary}>
+  <article class="wrap case">
+    <a class="text-link" href="/#work"><ArrowLeft size={17} aria-hidden="true" /> Selected work</a>
+    <header class="case-head"><p class="eyebrow"><span></span> {project.category}</p><h1>{project.title}<span>.</span></h1><p>{project.summary}</p></header>
+    <div class:list={['project-art', 'case-art', project.color, project.id]} style={`view-transition-name: project-${project.id}`}><img src={`/${project.image}`} alt={`${project.title} portfolio image`} /></div>
+    <div class="case-body">
+      <div><h2>Overview</h2><p>{project.overview}</p><h2>My contributions</h2><ul>{project.contributions.map((item) => <li>{item}</li>)}</ul></div>
+      <aside><h2>Stack</h2><ul class="chips">{project.stack.map((item) => <li>{item}</li>)}</ul>{project.url && <a class="text-link" href={project.url}>Visit website <ArrowUpRight size={16} aria-hidden="true" /></a>}</aside>
+    </div>
+    <a class="case-next" href={`/projects/${next.id}/`}><span>Next project <strong>{next.title}</strong></span><ArrowUpRight size={32} aria-hidden="true" /></a>
+  </article>
+</Site>

@@ -1,0 +1,142 @@
+---
+import { ArrowDown, ArrowRight, ArrowUpRight, Code2, DatabaseBackup, Server, Terminal } from 'lucide-react';
+
+import WorkflowScenes from './WorkflowScenes.astro';
+
+const { workflow } = Astro.props;
+const icons = [Code2, Server, Terminal, DatabaseBackup];
+---
+<section class="workflow-preview" data-workflow aria-labelledby="workflow-preview-heading">
+  <header class="workflow-preview-header">
+    <h2 id="workflow-preview-heading">From code to recovery</h2>
+    <p>How my software and infrastructure work fits together.</p>
+  </header>
+  <WorkflowScenes />
+  <div class="workflow-playback">
+    <button type="button" data-play-workflow>Play workflow</button>
+    <button type="button" data-replay-step>Replay step</button>
+  </div>
+  <ol class="workflow-preview-steps" aria-label="Workflow stages">
+    {workflow.map(({ id, name, color, detail }, index) => {
+      const Icon = icons[index];
+      return (
+        <li style={`--stage-color: ${color}`}>
+          <button type="button" data-stage={id} data-name={name} data-detail={detail} aria-pressed={index === 0}>
+            <Icon size={23} strokeWidth={1.6} aria-hidden="true" />
+            <span>{name}</span>
+          </button>
+          {index < workflow.length - 1 && (
+            <span class="workflow-preview-arrow" aria-hidden="true"><ArrowRight size={16} /><ArrowDown size={15} /></span>
+          )}
+        </li>
+      );
+    })}
+  </ol>
+  <div class="workflow-preview-footer">
+    <div data-stage-status aria-live="polite" aria-atomic="true">
+      <strong data-stage-title>{workflow[0].name}</strong>
+      <p data-stage-description>{workflow[0].detail}</p>
+    </div>
+    <a href="#skills" aria-label="Explore skills by workflow stage"><ArrowUpRight size={20} aria-hidden="true" /></a>
+  </div>
+</section>
+
+<script>
+  const duration = 3000;
+  for (const workflow of document.querySelectorAll<HTMLElement>('[data-workflow]')) {
+    const buttons = [...workflow.querySelectorAll<HTMLButtonElement>('[data-stage]')];
+    const scenes = [...workflow.querySelectorAll<HTMLElement>('[data-scene]')];
+    const status = workflow.querySelector('[data-stage-status]');
+    const title = workflow.querySelector('[data-stage-title]');
+    const description = workflow.querySelector('[data-stage-description]');
+    const play = workflow.querySelector<HTMLButtonElement>('[data-play-workflow]');
+    const replay = workflow.querySelector<HTMLButtonElement>('[data-replay-step]');
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    if (!play || !replay) continue;
+
+    let selected = 0;
+    let timer: number | undefined;
+    let looping = true;
+    let visible = false;
+    let previewing = false;
+    let remaining = duration;
+    let deadline = 0;
+
+    function showStage(index: number) {
+      selected = index;
+      const button = buttons[index];
+      buttons.forEach((item, i) => item.setAttribute('aria-pressed', String(index === i)));
+      scenes.forEach((scene, i) => {
+        scene.hidden = index !== i;
+        scene.removeAttribute('data-animate');
+      });
+      if (!reducedMotion.matches) {
+        // Flush the old animation styles so the same stage can be replayed.
+        scenes[index].getBoundingClientRect();
+        scenes[index].dataset.animate = '';
+      }
+      if (title) title.textContent = button.dataset.name ?? '';
+      if (description) description.textContent = button.dataset.detail ?? '';
+    }
+
+    function stopTimer() {
+      if (timer === undefined) return;
+      window.clearTimeout(timer);
+      timer = undefined;
+      remaining = Math.max(0, deadline - performance.now());
+    }
+
+    function syncPlayback() {
+      const canAnimate = visible && !document.hidden && !reducedMotion.matches;
+      const running = looping && canAnimate;
+      workflow.toggleAttribute('data-paused', !canAnimate || (!looping && !previewing));
+      status?.setAttribute('aria-live', running ? 'off' : 'polite');
+      if (!running) {
+        stopTimer();
+        return;
+      }
+      if (!scenes[selected].hasAttribute('data-animate')) showStage(selected);
+      if (timer !== undefined) return;
+      deadline = performance.now() + remaining;
+      timer = window.setTimeout(() => {
+        timer = undefined;
+        remaining = duration;
+        showStage((selected + 1) % scenes.length);
+        syncPlayback();
+      }, remaining);
+    }
+
+    function playStage(index: number) {
+      stopTimer();
+      remaining = duration;
+      previewing = !looping;
+      showStage(index);
+      syncPlayback();
+    }
+
+    buttons.forEach((button, index) => button.addEventListener('click', () => playStage(index)));
+    replay.addEventListener('click', () => playStage(selected));
+    play.addEventListener('click', () => {
+      if (reducedMotion.matches) return;
+      looping = !looping;
+      previewing = false;
+      play.textContent = looping ? 'Pause workflow' : 'Resume workflow';
+      syncPlayback();
+    });
+
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      syncPlayback();
+    }, { threshold: .25 });
+    observer.observe(workflow);
+
+    reducedMotion.addEventListener('change', () => {
+      stopTimer();
+      showStage(selected);
+      syncPlayback();
+    });
+    document.addEventListener('visibilitychange', syncPlayback);
+    play.textContent = 'Pause workflow';
+    workflow.dataset.ready = '';
+  }
+</script>

@@ -1,0 +1,19 @@
+{
+  "name": "cv-web-vens",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/react": "6.0.4",
+    "@fontsource-variable/geist": "^5.3.0",
+    "astro": "7.2.8",
+    "lucide-react": "0.563.0",
+    "react": "19.2.8",
+    "react-dom": "19.2.8"
+  }
+}

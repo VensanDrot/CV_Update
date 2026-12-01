@@ -1,0 +1,95 @@
+---
+let start = 90;
+const healthCheck = [
+  [['export function', 'keyword'], [' healthCheck() {']],
+  [['  '], ['const', 'keyword'], [' uptime = process.uptime();']],
+  [['  '], ['const', 'keyword'], [' ready = uptime > 1;']],
+  [['  '], ['const', 'keyword'], [' status = ready']],
+  [['    ? '], ['"ready"', 'string'], [' : '], ['"starting"', 'string'], [';']],
+  [['  '], ['return', 'keyword'], [' {']],
+  [['    service: '], ['"demo-api"', 'string'], [',']],
+  [['    status, uptime,']],
+  [['  };']],
+  [['}']],
+].map((tokens) => {
+  const count = tokens.reduce((length, [token]) => length + token.length, 0);
+  const duration = count * 7;
+  const line = { tokens, count, duration, start };
+  start += duration + 42;
+  return line;
+});
+const backupTargets = [
+  { label: 'NetBackup', y: 36, color: '#c6b9ff' },
+  { label: 'Veeam', y: 85, color: '#a3f0da' },
+  { label: 'Tape', y: 134, color: '#ffc197' },
+];
+---
+<div class="workflow-screen" aria-hidden="true">
+  <div class="workflow-scene workflow-code" data-scene="code">
+    <div class="workflow-window">
+      <div class="workflow-window-bar"><i></i><i></i><i></i><span>health.ts</span></div>
+      <div class="workflow-editor">
+        {healthCheck.map(({ tokens, count, duration, start }, index) => (
+          <div>
+            <small>{index + 1}</small>
+            <code style={`--count:${count};--start:${start}ms;--typing-duration:${duration}ms`}>{tokens.map(([token, kind]) => <span class={kind}>{token}</span>)}</code>
+          </div>
+        ))}
+      </div>
+      <div class="workflow-window-status"><span class="workflow-confirm">✓ Build passed</span></div>
+    </div>
+  </div>
+  <div class="workflow-scene workflow-server" data-scene="server" hidden>
+    <svg viewBox="0 0 400 176" fill="none">
+      <path class="workflow-svg-frame" d="M129 24h142v129H129zM138 154v8m124-8v8M142 61h117M142 100h117M142 139h117" />
+      <g class="workflow-server-unit" style="--shift:-95px;--start:120ms">
+        <rect x="144" y="33" width="111" height="22" rx="4" /><path d="M155 44h35m31 0h18" /><circle cx="246" cy="44" r="2.5" />
+      </g>
+      <g class="workflow-server-unit" style="--shift:100px;--start:520ms">
+        <rect x="144" y="72" width="111" height="22" rx="4" /><path d="M155 83h35m31 0h18" /><circle cx="246" cy="83" r="2.5" />
+      </g>
+      <g class="workflow-server-unit" style="--shift:-95px;--start:920ms">
+        <rect x="144" y="111" width="111" height="22" rx="4" /><path d="M155 122h35m31 0h18" /><circle cx="246" cy="122" r="2.5" />
+      </g>
+      <path class="workflow-server-cable" d="M272 122h28q9 0 9-9V93q0-9 9-9h19" pathLength="1" />
+      <rect class="workflow-server-port" x="337" y="76" width="18" height="16" rx="3" />
+    </svg>
+  </div>
+  <div class="workflow-scene workflow-os" data-scene="os" hidden>
+    <div class="workflow-window">
+      <div class="workflow-window-bar"><i></i><i></i><i></i><span>Linux boot console</span></div>
+      <div class="workflow-console">
+        <div style="--start:100ms"><span>›</span> Booting Red Hat Enterprise Linux</div>
+        <div style="--start:550ms"><span>✓</span> Filesystems mounted</div>
+        <div style="--start:1000ms"><span>✓</span> Network online</div>
+        <div style="--start:1450ms"><span>✓</span> Services ready</div>
+      </div>
+    </div>
+  </div>
+  <div class="workflow-scene workflow-backup" data-scene="backup" hidden>
+    <svg viewBox="0 0 400 176" fill="none">
+      <g class="workflow-backup-source">
+        <rect x="34" y="55" width="79" height="59" rx="7" />
+        <path d="M44 74h59M44 95h59M58 65h34m-34 20h34m-34 20h34" />
+        <circle cx="49" cy="65" r="2" /><circle cx="49" cy="85" r="2" /><circle cx="49" cy="105" r="2" />
+      </g>
+      <text x="74" y="135" text-anchor="middle">Server</text>
+      {backupTargets.map(({ label, y, color }, index) => {
+        const path = `M113 85H167L217 ${y}H251`;
+        return (
+          <g class="workflow-backup-branch" style={`--branch-color:${color};--start:${220 + index * 280}ms`}>
+            <path class="workflow-backup-track" d={path} />
+            <path class="workflow-backup-signal" d={path} pathLength="1" />
+            <path class="workflow-backup-head" d={`M245 ${y - 4}l6 4-6 4`} />
+            <g class="workflow-backup-target">
+              <rect x="261" y={y - 15} width="102" height="30" rx="6" />
+              <circle cx="274" cy={y} r="3" />
+              <text x="286" y={y + 4}>{label}</text>
+            </g>
+          </g>
+        );
+      })}
+      <text class="workflow-confirm" x="198" y="162" text-anchor="middle">✓ Restore verified</text>
+    </svg>
+  </div>
+</div>

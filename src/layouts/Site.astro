@@ -1,0 +1,44 @@
+---
+import '@fontsource-variable/geist';
+import { ArrowDownToLine, ArrowUpRight } from 'lucide-react';
+import { currentRole, links } from '../cv.js';
+import '../styles/site.css';
+
+const { home = false, title = `Vensan Drot | ${currentRole.role}`, description = `Vensan Drot, ${currentRole.role} at ${currentRole.organization}. Explore my engineering experience, projects, and public GitHub repositories.` } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content={home ? "#17182b" : "#f5f4ef"} />
+    <title>{title}</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body class:list={{ "home-page": home }}>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/" aria-label="Vensan Drot, home"><span class="monogram" aria-hidden="true">vd.</span><span>Vensan Drot</span></a>
+        <nav aria-label="Main navigation">
+          <a href="/#now">Now</a><a href="/#experience">Experience</a><a href="/#work">Work</a><a href="/#github">GitHub</a><a href="/#skills">Skills</a>
+        </nav>
+        <a class="resume-link" href={links.resume} download><ArrowDownToLine size={16} aria-hidden="true" /> <span>Earlier résumé</span></a>
+      </div>
+    </header>
+    <main id="main" tabindex="-1"><slot /></main>
+    <footer id="contact" class="site-footer">
+      <div class="wrap">
+        <div class="footer-main">
+          <div><p class="eyebrow"><span></span> Contact</p><h2>Let’s talk.</h2></div>
+          <a class="footer-mail" href={links.email}>vensandrot@gmail.com <ArrowUpRight size={21} aria-hidden="true" /></a>
+        </div>
+        <div class="footer-bottom">
+          <span>Vensan Drot <span class="footer-city">/ Brooklyn, NY</span></span>
+          <div><a href={links.github}>GitHub <ArrowUpRight size={13} aria-hidden="true" /></a><a href={links.linkedin}>LinkedIn <ArrowUpRight size={13} aria-hidden="true" /></a></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
