@@ -1,12 +1,16 @@
 import { ArrowUpRight, GraduationCap, MapPin } from 'lucide-react';
 
 export default function Timeline({ experience, education }) {
-  const journey = [...experience].sort((left, right) => right.start.localeCompare(left.start));
+  const journey = [...experience].sort((left, right) =>
+    Number(right.end === null) - Number(left.end === null)
+    || (right.end ?? '').localeCompare(left.end ?? '')
+    || right.start.localeCompare(left.start),
+  );
   return (
     <div className="timeline">
       <ol className="career-journey" aria-label="Career journey, most recent role first">
-        {journey.map(({ organization, role, dates, place, detail, start }, index) => {
-          const current = index === 0;
+        {journey.map(({ organization, role, dates, place, detail, start, end }) => {
+          const current = end === null;
           return (
             <li className="journey-stop" data-current={current || undefined} data-appear="journey" key={organization} id={current ? 'current-role' : undefined}>
               <span className="journey-marker" aria-hidden="true"><span /></span>

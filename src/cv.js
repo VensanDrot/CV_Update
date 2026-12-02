@@ -8,6 +8,7 @@ export const links = {
 export const currentRole = {
   organization: 'OTC Markets Group',
   start: '2026-10',
+  end: null,
   role: 'SRE/Linux Engineer',
   dates: 'Oct 2026 – Present',
   place: 'New York, US',
@@ -16,14 +17,14 @@ export const currentRole = {
 
 export const experience = [
   currentRole,
-  { organization: 'Xuron', start: '2025-04', role: 'Contract Software Engineer', dates: 'Apr 2025 – Oct 2026', place: 'New York, US · Remote', detail: 'Built analytics pipelines, Python/FastAPI and Node.js services, and role-specific dashboards. Integrated AI feedback and added access and login safeguards.' },
-  { organization: 'JUVA', start: '2025-08', role: 'Contract Software Engineer', dates: 'Aug 2025 – Dec 2025', place: 'Uzbekistan · Remote', detail: 'Built an e-commerce backend in Node.js, TypeScript, and PostgreSQL. Integrated subscriptions, recurring payments, delivery, and real-time order updates.' },
-  { organization: 'JOWI', start: '2024-12', role: 'Contract Frontend Engineer', dates: 'Dec 2024 – Mar 2025', place: 'Singapore · Remote', detail: 'Built an admin portal, a business website, and an employee platform for the academy. Integrated APIs for course management, tests, and exams.' },
-  { organization: 'Ichanki', start: '2024-03', role: 'Contract Frontend Software Engineer', dates: 'Mar 2024 – Jul 2024', place: 'Tashkent, Uzbekistan', detail: 'Built the responsive storefront and CRM, integrated backend APIs, and improved the order-processing workflow.' },
-  { organization: 'GMNY Construction', start: '2024-02', role: 'Software Engineer', dates: 'Feb 2024 – Mar 2025', place: 'Brooklyn, NY', detail: 'Built an internal CRM with case management, Google Drive uploads, PDF exports, and scheduled database backups.' },
-  { organization: 'Centrum Air', start: '2023-07', role: 'Contract Frontend Software Engineer', dates: 'Jul 2023 – Dec 2023', place: 'Tashkent, Uzbekistan', detail: 'Helped build the airline website, adding locale-aware routing and connecting the frontend to backend services.' },
-  { organization: 'HydratioNation IV', start: '2023-06', role: 'Contract Full Stack Software Engineer', dates: 'Jun 2023 – Aug 2023', place: 'Baltimore, MD', detail: 'Built the customer-facing website and its admin tools, including a CRM and automated email.' },
-  { organization: 'AlifTech UZB', start: '2021-06', role: 'Frontend Software Engineer', dates: 'Jun 2021 – Apr 2023', place: 'Tashkent, Uzbekistan', detail: 'Developed web interfaces across several projects and collaborated with backend engineers and project managers on delivery and performance.' },
+  { organization: 'Xuron', start: '2025-04', end: '2026-10', role: 'Contract Software Engineer', dates: 'Apr 2025 – Oct 2026', place: 'New York, US · Remote', detail: 'Built analytics pipelines, Python/FastAPI and Node.js services, and role-specific dashboards. Integrated AI feedback and added access and login safeguards.' },
+  { organization: 'JUVA', start: '2025-08', end: '2025-12', role: 'Contract Software Engineer', dates: 'Aug 2025 – Dec 2025', place: 'Uzbekistan · Remote', detail: 'Built an e-commerce backend in Node.js, TypeScript, and PostgreSQL. Integrated subscriptions, recurring payments, delivery, and real-time order updates.' },
+  { organization: 'JOWI', start: '2024-12', end: '2025-03', role: 'Contract Frontend Engineer', dates: 'Dec 2024 – Mar 2025', place: 'Singapore · Remote', detail: 'Built an admin portal, a business website, and an employee platform for the academy. Integrated APIs for course management, tests, and exams.' },
+  { organization: 'Ichanki', start: '2024-03', end: '2024-07', role: 'Contract Frontend Software Engineer', dates: 'Mar 2024 – Jul 2024', place: 'Tashkent, Uzbekistan', detail: 'Built the responsive storefront and CRM, integrated backend APIs, and improved the order-processing workflow.' },
+  { organization: 'GMNY Construction', start: '2024-02', end: '2025-03', role: 'Software Engineer', dates: 'Feb 2024 – Mar 2025', place: 'Brooklyn, NY', detail: 'Built an internal CRM with case management, Google Drive uploads, PDF exports, and scheduled database backups.' },
+  { organization: 'Centrum Air', start: '2023-07', end: '2023-12', role: 'Contract Frontend Software Engineer', dates: 'Jul 2023 – Dec 2023', place: 'Tashkent, Uzbekistan', detail: 'Helped build the airline website, adding locale-aware routing and connecting the frontend to backend services.' },
+  { organization: 'HydratioNation IV', start: '2023-06', end: '2023-08', role: 'Contract Full Stack Software Engineer', dates: 'Jun 2023 – Aug 2023', place: 'Baltimore, MD', detail: 'Built the customer-facing website and its admin tools, including a CRM and automated email.' },
+  { organization: 'AlifTech UZB', start: '2021-06', end: '2023-04', role: 'Frontend Software Engineer', dates: 'Jun 2021 – Apr 2023', place: 'Tashkent, Uzbekistan', detail: 'Developed web interfaces across several projects and collaborated with backend engineers and project managers on delivery and performance.' },
 ];
 
 export const education = [

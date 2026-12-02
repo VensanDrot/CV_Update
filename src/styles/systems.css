@@ -80,6 +80,9 @@
 .workflow-preview-arrow { position: absolute; right: 1px; top: calc(50% - 8px); color: #9297bd; pointer-events: none; }
 .workflow-preview-arrow svg:last-child { display: none; }
 .workflow-preview-footer { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 12px; align-items: center; min-height: 92px; padding: 13px clamp(16px, 2.7vw, 28px); border-top: 1px solid #454968; }
+[data-stage-status] { display: grid; }
+[data-stage-caption] { grid-area: 1 / 1; visibility: hidden; }
+[data-stage-caption][data-active] { visibility: visible; }
 .workflow-preview-footer strong { font-size: 15px; }
 .workflow-preview-footer p { margin-top: 4px; color: #cfcee4; font-size: 13px; line-height: 1.45; }
 .workflow-preview-footer a { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid #565879; border-radius: 6px; color: #a3f0da; }
@@ -201,6 +204,7 @@
 
 @media (prefers-reduced-motion: no-preference) {
   [data-workflow][data-ready] .workflow-playback { display: flex; }
+  .workflow-scene[data-animate] { animation: workflow-enter 200ms var(--ease) both; }
   [data-animate] .workflow-editor code { animation: workflow-type var(--typing-duration) steps(var(--count), end) var(--start) both; }
   [data-animate] .workflow-server-unit { animation: workflow-seat 530ms var(--ease) var(--start) both; }
   [data-animate] .workflow-server-cable { stroke-dasharray: 1; animation: workflow-wire 360ms ease 1410ms both; }
@@ -210,6 +214,7 @@
   [data-animate] .workflow-confirm { animation: workflow-reveal 260ms ease 2000ms both; }
   [data-animate] .workflow-backup-signal { stroke-dasharray: 1; animation: workflow-wire 680ms var(--ease) var(--start) both; }
   [data-animate] .workflow-backup-target { animation: workflow-reveal 300ms var(--ease) calc(var(--start) + 550ms) both; }
+  @keyframes workflow-enter { from { opacity: .35; } }
   @keyframes workflow-type { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
   @keyframes workflow-seat { from { opacity: 0; transform: translateX(var(--shift)); } }
   @keyframes workflow-wire { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }

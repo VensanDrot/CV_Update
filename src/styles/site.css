@@ -118,8 +118,8 @@ h1 > span { color: var(--accent-ink); }
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .hero-copy > * { animation: arrive 480ms var(--ease) both; --arrival-y: 10px; }
-  .hero-copy h1 { animation-delay: 45ms; }
+  .hero-copy > :where(:not(:focus-within)) { animation: arrive 480ms var(--ease) both; --arrival-y: 10px; }
+  .hero-identity { animation-delay: 45ms; }
   .hero-description { animation-delay: 90ms; }
   .hero-actions { animation-delay: 135ms; }
   .portrait img { animation: arrive 520ms var(--ease) 90ms both; --arrival-y: 8px; }

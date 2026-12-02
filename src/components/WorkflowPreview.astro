@@ -17,11 +17,11 @@ const icons = [Code2, Server, Terminal, DatabaseBackup];
     <button type="button" data-replay-step>Replay step</button>
   </div>
   <ol class="workflow-preview-steps" aria-label="Workflow stages">
-    {workflow.map(({ id, name, color, detail }, index) => {
+    {workflow.map(({ id, name, color }, index) => {
       const Icon = icons[index];
       return (
         <li style={`--stage-color: ${color}`}>
-          <button type="button" data-stage={id} data-name={name} data-detail={detail} aria-pressed={index === 0}>
+          <button type="button" data-stage={id} aria-pressed={index === 0}>
             <Icon size={23} strokeWidth={1.6} aria-hidden="true" />
             <span>{name}</span>
           </button>
@@ -34,8 +34,12 @@ const icons = [Code2, Server, Terminal, DatabaseBackup];
   </ol>
   <div class="workflow-preview-footer">
     <div data-stage-status aria-live="polite" aria-atomic="true">
-      <strong data-stage-title>{workflow[0].name}</strong>
-      <p data-stage-description>{workflow[0].detail}</p>
+      {workflow.map(({ name, detail }, index) => (
+        <div data-stage-caption data-active={index === 0 ? '' : undefined} aria-hidden={index !== 0}>
+          <strong>{name}</strong>
+          <p>{detail}</p>
+        </div>
+      ))}
     </div>
     <a href="#skills" aria-label="Explore skills by workflow stage"><ArrowUpRight size={20} aria-hidden="true" /></a>
   </div>
@@ -47,8 +51,7 @@ const icons = [Code2, Server, Terminal, DatabaseBackup];
     const buttons = [...workflow.querySelectorAll<HTMLButtonElement>('[data-stage]')];
     const scenes = [...workflow.querySelectorAll<HTMLElement>('[data-scene]')];
     const status = workflow.querySelector('[data-stage-status]');
-    const title = workflow.querySelector('[data-stage-title]');
-    const description = workflow.querySelector('[data-stage-description]');
+    const captions = [...workflow.querySelectorAll('[data-stage-caption]')];
     const play = workflow.querySelector<HTMLButtonElement>('[data-play-workflow]');
     const replay = workflow.querySelector<HTMLButtonElement>('[data-replay-step]');
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -64,7 +67,6 @@ const icons = [Code2, Server, Terminal, DatabaseBackup];
 
     function showStage(index: number) {
       selected = index;
-      const button = buttons[index];
       buttons.forEach((item, i) => item.setAttribute('aria-pressed', String(index === i)));
       scenes.forEach((scene, i) => {
         scene.hidden = index !== i;
@@ -75,8 +77,10 @@ const icons = [Code2, Server, Terminal, DatabaseBackup];
         scenes[index].getBoundingClientRect();
         scenes[index].dataset.animate = '';
       }
-      if (title) title.textContent = button.dataset.name ?? '';
-      if (description) description.textContent = button.dataset.detail ?? '';
+      captions.forEach((caption, i) => {
+        caption.toggleAttribute('data-active', index === i);
+        caption.setAttribute('aria-hidden', String(index !== i));
+      });
     }
 
     function stopTimer() {
@@ -132,6 +136,7 @@ const icons = [Code2, Server, Terminal, DatabaseBackup];
 
     reducedMotion.addEventListener('change', () => {
       stopTimer();
+      remaining = duration;
       showStage(selected);
       syncPlayback();
     });
