@@ -2,18 +2,22 @@
 import { ArrowUpRight, AudioLines } from 'lucide-react';
 const endpoint = import.meta.env.PUBLIC_SPOTIFY_NOW_PLAYING_URL || (import.meta.env.DEV ? '/api/now-playing' : undefined);
 ---
-{endpoint && <div class="spotify-now" data-spotify-endpoint={endpoint} hidden>
-  <span class="spotify-artwork" aria-hidden="true">
-    <AudioLines size={19} />
-    <img data-artwork alt="" width="48" height="48" referrerpolicy="no-referrer" hidden />
-  </span>
-  <div>
-    <p>Listening on Spotify</p>
-    <a href="https://open.spotify.com/">
-      <span data-track></span>
-      <ArrowUpRight size={14} aria-hidden="true" />
-    </a>
-    <p data-artist></p>
+{endpoint && <div class="spotify-now" data-spotify-endpoint={endpoint} inert>
+  <div class="spotify-clip">
+    <div class="spotify-body">
+      <span class="spotify-artwork" aria-hidden="true">
+        <AudioLines size={19} />
+        <img data-artwork alt="" width="48" height="48" referrerpolicy="no-referrer" hidden />
+      </span>
+      <div>
+        <p>Listening on Spotify</p>
+        <a href="https://open.spotify.com/">
+          <span data-track></span>
+          <ArrowUpRight size={14} aria-hidden="true" />
+        </a>
+        <p data-artist></p>
+      </div>
+    </div>
   </div>
 </div>}
 
@@ -42,7 +46,6 @@ const endpoint = import.meta.env.PUBLIC_SPOTIFY_NOW_PLAYING_URL || (import.meta.
         if (controller.signal.aborted) return;
         const valid = typeof track?.title === 'string' && typeof track.artist === 'string'
           && typeof track.url === 'string' && /^https:\/\/open\.spotify\.com\/track\/[a-z\d]+$/i.test(track.url);
-        card!.hidden = !valid;
         if (valid) {
           link!.href = track.url;
           title!.textContent = track.title;
@@ -55,8 +58,9 @@ const endpoint = import.meta.env.PUBLIC_SPOTIFY_NOW_PLAYING_URL || (import.meta.
             else artwork!.removeAttribute('src');
           }
         }
+        card!.inert = !valid;
       } catch {
-        if (!controller.signal.aborted) card!.hidden = true;
+        if (!controller.signal.aborted) card!.inert = true;
       } finally {
         if (!controller.signal.aborted) timer = window.setTimeout(update, 30_000);
       }
@@ -69,13 +73,35 @@ const endpoint = import.meta.env.PUBLIC_SPOTIFY_NOW_PLAYING_URL || (import.meta.
 </script>
 
 <style>
-  .spotify-now:not([hidden]) {
+  .spotify-now {
+    display: grid;
+    grid-template-rows: 1fr;
+    transition: grid-template-rows 390ms var(--ease);
+  }
+  .spotify-now[inert] {
+    grid-template-rows: 0fr;
+    transition-duration: 320ms;
+    transition-delay: 55ms;
+  }
+  .spotify-clip {
+    min-height: 0;
+    overflow: clip;
+  }
+  .spotify-body {
     display: flex;
     align-items: flex-start;
     gap: 12px;
     margin-top: 24px;
     padding-top: 14px;
     border-top: 1px solid #66739866;
+    opacity: 1;
+    translate: 0 0;
+    transition: opacity var(--motion) 65ms, translate var(--motion) 65ms;
+  }
+  .spotify-now[inert] .spotify-body {
+    opacity: 0;
+    translate: 0 -4px;
+    transition: opacity 140ms ease-out, translate 180ms var(--ease);
   }
   .spotify-artwork {
     display: grid;
@@ -96,4 +122,8 @@ const endpoint = import.meta.env.PUBLIC_SPOTIFY_NOW_PLAYING_URL || (import.meta.
   .spotify-now a { display: inline-flex; align-items: baseline; gap: 6px; margin-block: 3px; font-weight: 620; overflow-wrap: anywhere; }
   .spotify-now a:hover { color: #a3f0da; }
   .spotify-now a :global(svg) { flex: none; }
+  .spotify-now a:focus-visible { outline-offset: -2px; }
+  @media (prefers-reduced-motion: reduce) {
+    .spotify-now, .spotify-now[inert], .spotify-body, .spotify-now[inert] .spotify-body { transition: none; }
+  }
 </style>
