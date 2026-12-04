@@ -15,6 +15,25 @@ const { home = false, title = `Vensan Drot | ${currentRole.role}`, description =
     <meta name="theme-color" content={home ? "#17182b" : "#f5f4ef"} />
     <title>{title}</title>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script is:inline>
+      function isWorkReturn(activation) {
+        if (!activation?.from?.url || !activation.entry?.url) return false;
+        const from = new URL(activation.from.url);
+        const to = new URL(activation.entry.url);
+        return from.origin === to.origin && from.pathname.startsWith('/projects/')
+          && to.pathname === '/' && to.hash === '#work';
+      }
+
+      window.addEventListener('pageswap', (event) => {
+        if (isWorkReturn(event.activation)) event.viewTransition?.types?.add('work-return');
+      });
+
+      window.addEventListener('pagereveal', (event) => {
+        if (!isWorkReturn(window.navigation?.activation)) return;
+        document.querySelector('#work')?.scrollIntoView({ behavior: 'instant' });
+        event.viewTransition?.types?.add('work-return');
+      });
+    </script>
   </head>
   <body class:list={{ "home-page": home }}>
     <a class="skip" href="#main">Skip to content</a>
@@ -24,7 +43,7 @@ const { home = false, title = `Vensan Drot | ${currentRole.role}`, description =
         <nav aria-label="Main navigation">
           <a href="/#now">Now</a><a href="/#experience">Experience</a><a href="/#work">Work</a><a href="/#github">GitHub</a><a href="/#skills">Skills</a>
         </nav>
-        <a class="resume-link" href={links.resume} download><ArrowDownToLine size={16} aria-hidden="true" /> <span>Earlier résumé</span></a>
+        <a class="resume-link" href={links.resume} download><ArrowDownToLine size={16} aria-hidden="true" /> <span>Résumé</span></a>
       </div>
     </header>
     <main id="main" tabindex="-1"><slot /></main>

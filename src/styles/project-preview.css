@@ -1,6 +1,6 @@
 .work-preview { margin: 0; padding: clamp(12px, 2vw, 21px); background: #e3e7fa; color: #282e48; min-width: 0; }
 .work-feature .work-preview, .case > .work-preview { border-radius: 8px; }
-.work-gallery .work-preview { border-radius: 8px 8px 0 0; }
+.work-gallery .work-preview { border-radius: 8px; }
 .work-preview.lime { background: #e9ecdd; }
 .work-preview.peach { background: #efe5df; }
 .work-preview.blue { background: #e1e9f2; }

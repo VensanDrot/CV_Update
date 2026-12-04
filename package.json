@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "spotify:authorize": "node server/spotify-authorize.mjs"
   },
   "dependencies": {
     "@astrojs/react": "6.0.4",

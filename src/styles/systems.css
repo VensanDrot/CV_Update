@@ -19,8 +19,9 @@
   gap: clamp(26px, 6vw, 92px);
   padding-block: clamp(32px, 5.2vw, 74px);
 }
+.systems-hero .hero-copy { container-type: inline-size; }
 .hero-identity { display: flex; align-items: center; gap: clamp(12px, 1.8vw, 24px); margin-block: 22px 26px; }
-.systems-hero .hero-identity h1 { font-size: clamp(51px, 6.8vw, 102px); line-height: .88; letter-spacing: -.067em; margin: 0; }
+.systems-hero .hero-identity h1 { font-size: clamp(42px, 18.5cqi, 94px); line-height: .88; letter-spacing: -.067em; margin: 0; }
 .systems-hero h1 > span, .systems-hero .hero-social svg { color: #a3f0da; }
 .systems-hero .eyebrow { color: #cccae5; font-size: 13px; line-height: 1.4; }
 .systems-hero .eyebrow > span { background: #a3f0da; }
@@ -28,9 +29,7 @@
 .systems-hero .primary { background: #a3f0da; color: #172a2a; }
 .systems-hero .primary:hover { background: #c4fbe9; }
 .systems-hero .text-link:hover { color: #a3f0da; }
-.hero-location { display: flex; align-items: center; gap: 8px; margin-top: 24px; color: #c9c8df; font-size: 13px; }
-.hero-identity img { order: -1; width: clamp(84px, 9vw, 128px); height: auto; aspect-ratio: 1; flex: none; border: 1px solid #7777a1; border-radius: 50%; object-fit: cover; background: #42466d; }
-.hero-location svg { color: #a3f0da; }
+.hero-identity img { width: clamp(96px, 11vw, 160px); height: auto; aspect-ratio: 1; flex: none; border: 1px solid #7777a1; border-radius: 14px 14px 14px 3px; object-fit: cover; background: #42466d; }
 .workflow-preview {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -91,11 +90,10 @@
 @media (max-width: 760px) {
   .systems-hero { grid-template-columns: 1fr; gap: 24px; }
   .hero-identity { margin-block: 17px 19px; }
-  .systems-hero .hero-identity h1 { font-size: clamp(46px, 10.5vw, 80px); line-height: .92; }
+  .systems-hero .hero-identity h1 { font-size: clamp(43px, 17cqi, 80px); line-height: .92; }
   .systems-hero .hero-identity h1 br { display: initial; }
-  .hero-identity img { width: clamp(84px, 23vw, 116px); }
+  .hero-identity img { width: clamp(94px, 27vw, 148px); }
   .systems-hero .hero-actions { column-gap: 16px; }
-  .hero-location { margin-top: 14px; }
 
 }
 @media (prefers-reduced-motion: no-preference) {

@@ -1,0 +1,99 @@
+---
+import { ArrowUpRight, AudioLines } from 'lucide-react';
+const endpoint = import.meta.env.PUBLIC_SPOTIFY_NOW_PLAYING_URL || (import.meta.env.DEV ? '/api/now-playing' : undefined);
+---
+{endpoint && <div class="spotify-now" data-spotify-endpoint={endpoint} hidden>
+  <span class="spotify-artwork" aria-hidden="true">
+    <AudioLines size={19} />
+    <img data-artwork alt="" width="48" height="48" referrerpolicy="no-referrer" hidden />
+  </span>
+  <div>
+    <p>Listening on Spotify</p>
+    <a href="https://open.spotify.com/">
+      <span data-track></span>
+      <ArrowUpRight size={14} aria-hidden="true" />
+    </a>
+    <p data-artist></p>
+  </div>
+</div>}
+
+<script>
+  const card = document.querySelector<HTMLElement>('[data-spotify-endpoint]');
+  const endpoint = card?.dataset.spotifyEndpoint;
+  const link = card?.querySelector('a');
+  const title = card?.querySelector('[data-track]');
+  const artist = card?.querySelector('[data-artist]');
+  const artwork = card?.querySelector<HTMLImageElement>('[data-artwork]');
+  if (card && endpoint && link && title && artist && artwork) {
+    artwork.addEventListener('load', () => { artwork.hidden = false; });
+    artwork.addEventListener('error', () => { artwork.hidden = true; });
+    let timer: number;
+    let request: AbortController | undefined;
+
+    async function update() {
+      window.clearTimeout(timer);
+      request?.abort();
+      if (document.hidden) return;
+      const controller = new AbortController();
+      request = controller;
+      try {
+        const response = await fetch(endpoint!, { signal: AbortSignal.any([controller.signal, AbortSignal.timeout(7000)]) });
+        const track = response.ok ? (await response.json()).track : null;
+        if (controller.signal.aborted) return;
+        const valid = typeof track?.title === 'string' && typeof track.artist === 'string'
+          && typeof track.url === 'string' && /^https:\/\/open\.spotify\.com\/track\/[a-z\d]+$/i.test(track.url);
+        card!.hidden = !valid;
+        if (valid) {
+          link!.href = track.url;
+          title!.textContent = track.title;
+          artist!.textContent = track.artist;
+          const imageUrl = typeof track.artwork === 'string'
+            && track.artwork.startsWith('https://i.scdn.co/image/') ? track.artwork : null;
+          if (imageUrl !== artwork!.getAttribute('src')) {
+            artwork!.hidden = true;
+            if (imageUrl) artwork!.src = imageUrl;
+            else artwork!.removeAttribute('src');
+          }
+        }
+      } catch {
+        if (!controller.signal.aborted) card!.hidden = true;
+      } finally {
+        if (!controller.signal.aborted) timer = window.setTimeout(update, 30_000);
+      }
+    }
+
+    document.addEventListener('visibilitychange', update);
+    window.addEventListener('pageshow', (event) => { if (event.persisted) void update(); });
+    void update();
+  }
+</script>
+
+<style>
+  .spotify-now:not([hidden]) {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-top: 24px;
+    padding-top: 14px;
+    border-top: 1px solid #66739866;
+  }
+  .spotify-artwork {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 48px;
+    height: 48px;
+    border-radius: 5px;
+    overflow: hidden;
+    background: #252945;
+    color: #a3f0da;
+  }
+  .spotify-artwork > * { grid-area: 1 / 1; }
+  .spotify-artwork:has(img:not([hidden])) > :global(svg) { visibility: hidden; }
+  .spotify-artwork img { object-fit: contain; }
+  .spotify-artwork img[hidden] { display: none; }
+  .spotify-now p { color: #c9c8df; font-size: 12px; line-height: 1.45; }
+  .spotify-now a { display: inline-flex; align-items: baseline; gap: 6px; margin-block: 3px; font-weight: 620; overflow-wrap: anywhere; }
+  .spotify-now a:hover { color: #a3f0da; }
+  .spotify-now a :global(svg) { flex: none; }
+</style>

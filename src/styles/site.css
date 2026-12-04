@@ -144,6 +144,17 @@ h1 > span { color: var(--accent-ink); }
   ::view-transition-group(root) { animation-duration: 340ms; }
   ::view-transition-old(root) { animation: page-out 190ms ease both; }
   ::view-transition-new(root) { animation: page-in 340ms var(--ease) both; }
+  html:active-view-transition-type(work-return)::view-transition-old(root) {
+    animation: work-zoom-out 440ms var(--ease) both;
+  }
+  html:active-view-transition-type(work-return)::view-transition-new(root) {
+    animation: work-zoom-in 440ms var(--ease) both;
+  }
+  html:active-view-transition-type(work-return) #work [data-appear] {
+    animation: none;
+  }
+  @keyframes work-zoom-out { to { opacity: 0; transform: scale(.9); } }
+  @keyframes work-zoom-in { from { opacity: 0; transform: scale(1.045); } }
   @keyframes page-out { to { opacity: 0; transform: perspective(1100px) translateY(-6px) rotateX(-1deg); } }
   @keyframes page-in { from { opacity: 0; transform: perspective(1100px) translateY(12px) rotateX(2deg); } }
 }
