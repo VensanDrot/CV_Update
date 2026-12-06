@@ -88,9 +88,9 @@
 .work-gallery-copy > svg { color: var(--accent-ink); transition: transform var(--motion); }
 .work-gallery-link:hover .work-gallery-copy > svg { transform: translate(2px, -2px); }
 @media (prefers-reduced-motion: no-preference) {
-  .journey-stop.has-appeared .journey-story { animation: journey-arrive 570ms var(--ease) both; --journey-x: 12px; }
-  .journey-stop:nth-child(even).has-appeared .journey-story { --journey-x: -12px; }
-  @keyframes journey-arrive { from { opacity: .54; translate: var(--journey-x) 13px; } }
+  .journey-stop.has-appeared .journey-story { animation: journey-arrive 400ms var(--ease) both; --journey-x: 6px; }
+  .journey-stop:nth-child(even).has-appeared .journey-story { --journey-x: -6px; }
+  @keyframes journey-arrive { from { opacity: .78; translate: var(--journey-x) 6px; } }
 }
 @media (max-width: 680px) {
   .career-journey::before { left: 11px; }

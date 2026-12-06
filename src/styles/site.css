@@ -124,19 +124,12 @@ h1 > span { color: var(--accent-ink); }
   .hero-actions { animation-delay: 135ms; }
   .portrait img { animation: arrive 520ms var(--ease) 90ms both; --arrival-y: 8px; }
   .has-appeared:not([data-appear="journey"]) {
-    animation: arrive 520ms var(--ease);
-    --arrival-y: 15px;
-  }
-  [data-appear="project"].has-appeared {
-    animation-name: project-arrive;
+    animation: scroll-arrive 380ms var(--ease);
   }
   @keyframes arrive {
     from { opacity: .42; translate: 0 var(--arrival-y); }
   }
-  @keyframes project-arrive {
-    from { opacity: .42; transform: perspective(900px) translateY(16px) rotateX(3deg); }
-    to { transform: perspective(900px) translateY(0) rotateX(0); }
-  }
+  @keyframes scroll-arrive { from { opacity: .78; translate: 0 6px; } }
 }
 @view-transition { navigation: auto; }
 @media (prefers-reduced-motion: no-preference) {

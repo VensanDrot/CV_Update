@@ -46,7 +46,7 @@ const icons = [Code2, Server, Terminal, DatabaseBackup];
 </section>
 
 <script>
-  const duration = 3000;
+  const duration = 3600;
   for (const workflow of document.querySelectorAll<HTMLElement>('[data-workflow]')) {
     const buttons = [...workflow.querySelectorAll<HTMLButtonElement>('[data-stage]')];
     const steps = workflow.querySelector<HTMLOListElement>('.workflow-preview-steps');
@@ -62,7 +62,6 @@ const icons = [Code2, Server, Terminal, DatabaseBackup];
     let timer: number | undefined;
     let looping = true;
     let visible = false;
-    let previewing = false;
     let remaining = duration;
     let deadline = 0;
 
@@ -89,9 +88,10 @@ const icons = [Code2, Server, Terminal, DatabaseBackup];
       selected = index;
       buttons.forEach((item, i) => item.setAttribute('aria-pressed', String(index === i)));
       scenes.forEach((scene, i) => {
-        scene.hidden = index !== i;
-        scene.removeAttribute('data-animate');
+        scene.toggleAttribute('data-active', index === i);
+        scene.setAttribute('aria-hidden', String(index !== i));
       });
+      scenes[index].removeAttribute('data-animate');
       if (!reducedMotion.matches) {
         // Flush the old animation styles so the same stage can be replayed.
         scenes[index].getBoundingClientRect();
@@ -113,7 +113,7 @@ const icons = [Code2, Server, Terminal, DatabaseBackup];
     function syncPlayback() {
       const canAnimate = visible && !document.hidden && !reducedMotion.matches;
       const running = looping && canAnimate;
-      workflow.toggleAttribute('data-paused', !canAnimate || (!looping && !previewing));
+      workflow.toggleAttribute('data-paused', !running);
       status?.setAttribute('aria-live', running ? 'off' : 'polite');
       if (!running) {
         stopTimer();
@@ -133,7 +133,6 @@ const icons = [Code2, Server, Terminal, DatabaseBackup];
     function playStage(index: number) {
       stopTimer();
       remaining = duration;
-      previewing = !looping;
       showStage(index);
       syncPlayback();
     }
@@ -143,7 +142,6 @@ const icons = [Code2, Server, Terminal, DatabaseBackup];
     play.addEventListener('click', () => {
       if (reducedMotion.matches) return;
       looping = !looping;
-      previewing = false;
       play.textContent = looping ? 'Pause workflow' : 'Resume workflow';
       syncPlayback();
     });

@@ -25,7 +25,7 @@ const backupTargets = [
 ];
 ---
 <div class="workflow-screen" aria-hidden="true">
-  <div class="workflow-scene workflow-code" data-scene="code">
+  <div class="workflow-scene workflow-code" data-scene="code" data-active aria-hidden="false">
     <div class="workflow-window">
       <div class="workflow-window-bar"><i></i><i></i><i></i><span>health.ts</span></div>
       <div class="workflow-editor">
@@ -39,7 +39,7 @@ const backupTargets = [
       <div class="workflow-window-status"><span class="workflow-confirm">✓ Build passed</span></div>
     </div>
   </div>
-  <div class="workflow-scene workflow-server" data-scene="server" hidden>
+  <div class="workflow-scene workflow-server" data-scene="server" aria-hidden="true">
     <svg viewBox="0 0 400 176" fill="none">
       <path class="workflow-svg-frame" d="M129 24h142v129H129zM138 154v8m124-8v8M142 61h117M142 100h117M142 139h117" />
       <g class="workflow-server-unit" style="--shift:-95px;--start:120ms">
@@ -55,7 +55,7 @@ const backupTargets = [
       <rect class="workflow-server-port" x="337" y="76" width="18" height="16" rx="3" />
     </svg>
   </div>
-  <div class="workflow-scene workflow-os" data-scene="os" hidden>
+  <div class="workflow-scene workflow-os" data-scene="os" aria-hidden="true">
     <div class="workflow-window">
       <div class="workflow-window-bar"><i></i><i></i><i></i><span>Linux boot console</span></div>
       <div class="workflow-console">
@@ -66,7 +66,7 @@ const backupTargets = [
       </div>
     </div>
   </div>
-  <div class="workflow-scene workflow-backup" data-scene="backup" hidden>
+  <div class="workflow-scene workflow-backup" data-scene="backup" aria-hidden="true">
     <svg viewBox="0 0 400 176" fill="none">
       <g class="workflow-backup-source">
         <rect x="34" y="55" width="79" height="59" rx="7" />
