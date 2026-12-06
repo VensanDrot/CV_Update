@@ -118,16 +118,16 @@ h1 > span { color: var(--accent-ink); }
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .hero-copy > :where(:not(:focus-within)) { animation: arrive 480ms var(--ease) both; --arrival-y: 10px; }
+  .hero-copy > :where(:not(.spotify-now)) { animation: arrive 480ms var(--ease) both; --arrival-y: 10px; }
   .hero-identity { animation-delay: 45ms; }
   .hero-description { animation-delay: 90ms; }
   .hero-actions { animation-delay: 135ms; }
   .portrait img { animation: arrive 520ms var(--ease) 90ms both; --arrival-y: 8px; }
-  .has-appeared:not(:focus-within):not([data-appear="journey"]) {
+  .has-appeared:not([data-appear="journey"]) {
     animation: arrive 520ms var(--ease);
     --arrival-y: 15px;
   }
-  [data-appear="project"].has-appeared:not(:focus-within) {
+  [data-appear="project"].has-appeared {
     animation-name: project-arrive;
   }
   @keyframes arrive {
@@ -149,9 +149,6 @@ h1 > span { color: var(--accent-ink); }
   }
   html:active-view-transition-type(work-return)::view-transition-new(root) {
     animation: work-zoom-in 440ms var(--ease) both;
-  }
-  html:active-view-transition-type(work-return) #work [data-appear] {
-    animation: none;
   }
   @keyframes work-zoom-out { to { opacity: 0; transform: scale(.9); } }
   @keyframes work-zoom-in { from { opacity: 0; transform: scale(1.045); } }

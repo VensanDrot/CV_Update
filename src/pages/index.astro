@@ -132,7 +132,7 @@ const [featured, ...moreProjects] = projects;
       for (const entry of entries) {
         if (!entry.isIntersecting) continue;
         observer.unobserve(entry.target);
-        if (!reducedMotion.matches && !entry.target.matches(':focus-within')) {
+        if (!reducedMotion.matches && !entry.target.matches(':focus-within') && !entry.target.closest('[data-returning]')) {
           entry.target.classList.add('has-appeared');
         }
       }

@@ -87,8 +87,3 @@
   .hero-actions .primary { flex-basis: max-content; }
   .code-section .section-head .text-link { margin-top: 6px; }
 }
-@media (prefers-reduced-motion: no-preference) {
-  .now-otc.has-appeared:not(:focus-within) .operations-focus li { animation: arrive 500ms var(--ease) both; --arrival-y: 8px; }
-  .now-otc.has-appeared .operations-focus li:nth-child(2) { animation-delay: 85ms; }
-  .now-otc.has-appeared .operations-focus li:nth-child(3) { animation-delay: 170ms; }
-}

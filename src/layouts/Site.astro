@@ -30,8 +30,14 @@ const { home = false, title = `Vensan Drot | ${currentRole.role}`, description =
 
       window.addEventListener('pagereveal', (event) => {
         if (!isWorkReturn(window.navigation?.activation)) return;
-        document.querySelector('#work')?.scrollIntoView({ behavior: 'instant' });
-        event.viewTransition?.types?.add('work-return');
+        const work = document.querySelector('#work');
+        const transition = event.viewTransition;
+        if (work && transition) {
+          work.setAttribute('data-returning', '');
+          transition.finished.then(() => work.removeAttribute('data-returning'), () => work.removeAttribute('data-returning'));
+        }
+        work?.scrollIntoView({ behavior: 'instant' });
+        transition?.types?.add('work-return');
       });
     </script>
   </head>
