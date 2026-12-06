@@ -1,5 +1,10 @@
 ---
 import { ArrowUpRight, AudioLines } from 'lucide-react';
+const waveform = Array.from({ length: 49 }, (_, index) => {
+  const envelope = Math.sin(Math.PI * index / 48) ** .65;
+  const peaks = Math.abs(Math.sin(index * .46) * Math.cos(index * 1.29));
+  return `--level: ${(.12 + envelope * peaks * .88).toFixed(3)}; --phase: ${-(index * 137 % 900)}ms`;
+});
 const endpoint = import.meta.env.PUBLIC_SPOTIFY_NOW_PLAYING_URL || (import.meta.env.DEV ? '/api/now-playing' : undefined);
 ---
 {endpoint && <div class="spotify-now" data-spotify-endpoint={endpoint} inert>
@@ -17,6 +22,10 @@ const endpoint = import.meta.env.PUBLIC_SPOTIFY_NOW_PLAYING_URL || (import.meta.
         </a>
         <p data-artist></p>
       </div>
+      <span class="spotify-waveform" aria-hidden="true">
+        {waveform.map(style => <i style={style}></i>)}
+      </span>
+
     </div>
   </div>
 </div>}
@@ -27,9 +36,50 @@ const endpoint = import.meta.env.PUBLIC_SPOTIFY_NOW_PLAYING_URL || (import.meta.
   const link = card?.querySelector('a');
   const title = card?.querySelector('[data-track]');
   const artist = card?.querySelector('[data-artist]');
+  const wave = card?.querySelector<HTMLElement>('.spotify-waveform');
+  const bars = [...(wave?.querySelectorAll('i') ?? [])];
+  let playback: {progressMs: number; durationMs: number; sampledAt: number} | undefined;
+
+  function updateProgress() {
+    if (!wave || !playback || card?.inert) return;
+    const elapsed = Math.max(0, Date.now() - playback.sampledAt);
+    const ratio = Math.min(1, Math.max(0, (playback.progressMs + elapsed) / playback.durationMs));
+    bars.forEach((bar, index) => bar.toggleAttribute('data-played', (index + 1) / bars.length <= ratio));
+  }
+
+  if (wave) window.setInterval(updateProgress, 1000);
+
   const artwork = card?.querySelector<HTMLImageElement>('[data-artwork]');
   if (card && endpoint && link && title && artist && artwork) {
-    artwork.addEventListener('load', () => { artwork.hidden = false; });
+    artwork.addEventListener('load', () => {
+      artwork.hidden = false;
+      const source = artwork.currentSrc;
+      const sample = new Image();
+      sample.crossOrigin = 'anonymous';
+      sample.addEventListener('load', () => {
+        if (artwork.currentSrc !== source) return;
+        const canvas = document.createElement('canvas');
+        canvas.width = canvas.height = 24;
+        const context = canvas.getContext('2d');
+        if (!context) return;
+        context.drawImage(sample, 0, 0, 24, 24);
+        const pixels = context.getImageData(0, 0, 24, 24).data;
+        const hues = new Float32Array(24);
+        for (let offset = 0; offset < pixels.length; offset += 4) {
+          const [red, green, blue] = pixels.subarray(offset, offset + 3);
+          const max = Math.max(red, green, blue);
+          const min = Math.min(red, green, blue);
+          const chroma = max - min;
+          if (chroma < 22 || max < 48) continue;
+          const sector = max === red ? (green - blue) / chroma
+            : max === green ? 2 + (blue - red) / chroma : 4 + (red - green) / chroma;
+          hues[Math.round((sector * 60 + 360) % 360 / 15) % hues.length] += chroma;
+        }
+        const strongest = Math.max(...hues);
+        if (strongest > 0) card.style.setProperty('--wave-color', `hsl(${hues.indexOf(strongest) * 15} 88% 71%)`);
+      });
+      sample.src = source;
+    });
     artwork.addEventListener('error', () => { artwork.hidden = true; });
     let timer: number;
     let request: AbortController | undefined;
@@ -53,14 +103,21 @@ const endpoint = import.meta.env.PUBLIC_SPOTIFY_NOW_PLAYING_URL || (import.meta.
           const imageUrl = typeof track.artwork === 'string'
             && track.artwork.startsWith('https://i.scdn.co/image/') ? track.artwork : null;
           if (imageUrl !== artwork!.getAttribute('src')) {
+            card!.style.removeProperty('--wave-color');
             artwork!.hidden = true;
             if (imageUrl) artwork!.src = imageUrl;
             else artwork!.removeAttribute('src');
           }
         }
+        playback = valid && Number.isFinite(track.progressMs) && Number.isFinite(track.sampledAt)
+          && Number.isFinite(track.durationMs) && track.durationMs > 0 ? track : undefined;
         card!.inert = !valid;
+        if (!playback) bars.forEach(bar => bar.removeAttribute('data-played'));
+        updateProgress();
       } catch {
-        if (!controller.signal.aborted) card!.inert = true;
+        if (!controller.signal.aborted) {
+          card!.inert = true;
+        }
       } finally {
         if (!controller.signal.aborted) timer = window.setTimeout(update, 30_000);
       }
@@ -88,8 +145,9 @@ const endpoint = import.meta.env.PUBLIC_SPOTIFY_NOW_PLAYING_URL || (import.meta.
     overflow: clip;
   }
   .spotify-body {
-    display: flex;
-    align-items: flex-start;
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr) minmax(60px, .85fr);
+    align-items: center;
     gap: 12px;
     margin-top: 24px;
     padding-top: 14px;
@@ -119,11 +177,55 @@ const endpoint = import.meta.env.PUBLIC_SPOTIFY_NOW_PLAYING_URL || (import.meta.
   .spotify-artwork img { object-fit: contain; }
   .spotify-artwork img[hidden] { display: none; }
   .spotify-now p { color: #c9c8df; font-size: 12px; line-height: 1.45; }
+  .spotify-waveform {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(49, minmax(0, 1fr));
+    align-items: center;
+    justify-items: center;
+    min-width: 0;
+    height: 34px;
+    color: var(--wave-color, #a3f0da);
+    transition: color var(--motion);
+  }
+  .spotify-waveform::before {
+    content: '';
+    position: absolute;
+    inset: auto 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, currentColor 26% 74%, transparent);
+    opacity: .45;
+  }
+  .spotify-waveform i {
+    width: min(2px, 75%);
+    height: 100%;
+    border-radius: 2px;
+    background: currentColor;
+    box-shadow: 0 0 7px currentColor;
+    scale: 1 var(--level);
+  }
+  .spotify-waveform i { opacity: .3; transition: opacity var(--motion); }
+  .spotify-waveform i[data-played] { opacity: 1; }
+  @media (prefers-reduced-motion: no-preference) {
+    .spotify-now:not([inert]) .spotify-waveform i {
+      animation: spotify-wave 580ms ease-in-out var(--phase) infinite alternate;
+    }
+    .spotify-now:not([inert]) .spotify-waveform i:nth-child(3n) { animation-duration: 790ms; }
+    .spotify-now:not([inert]) .spotify-waveform i:nth-child(5n) { animation-duration: 460ms; }
+    @keyframes spotify-wave {
+      from { scale: 1 calc(var(--level) * .26); }
+      to { scale: 1 var(--level); }
+    }
+  }
   .spotify-now a { display: inline-flex; align-items: baseline; gap: 6px; margin-block: 3px; font-weight: 620; overflow-wrap: anywhere; }
+  @media (max-width: 440px) {
+    .spotify-waveform { grid-template-columns: repeat(25, minmax(0, 1fr)); }
+    .spotify-waveform i:nth-child(even) { display: none; }
+  }
   .spotify-now a:hover { color: #a3f0da; }
   .spotify-now a :global(svg) { flex: none; }
   .spotify-now a:focus-visible { outline-offset: -2px; }
   @media (prefers-reduced-motion: reduce) {
-    .spotify-now, .spotify-now[inert], .spotify-body, .spotify-now[inert] .spotify-body { transition: none; }
+    .spotify-now, .spotify-now[inert], .spotify-body, .spotify-now[inert] .spotify-body, .spotify-waveform, .spotify-waveform i { transition: none; }
   }
 </style>

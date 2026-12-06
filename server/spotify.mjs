@@ -41,6 +41,9 @@ async function readPlayback(env) {
     artist: item.artists.map(artist => artist.name).join(', '),
     url: item.external_urls.spotify,
     artwork: artwork?.url ?? null,
+    progressMs: playback.progress_ms,
+    durationMs: item.duration_ms,
+    sampledAt: Date.now(),
   };
 }
 

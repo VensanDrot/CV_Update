@@ -49,13 +49,14 @@ const icons = [Code2, Server, Terminal, DatabaseBackup];
   const duration = 3000;
   for (const workflow of document.querySelectorAll<HTMLElement>('[data-workflow]')) {
     const buttons = [...workflow.querySelectorAll<HTMLButtonElement>('[data-stage]')];
+    const steps = workflow.querySelector<HTMLOListElement>('.workflow-preview-steps');
     const scenes = [...workflow.querySelectorAll<HTMLElement>('[data-scene]')];
     const status = workflow.querySelector('[data-stage-status]');
     const captions = [...workflow.querySelectorAll('[data-stage-caption]')];
     const play = workflow.querySelector<HTMLButtonElement>('[data-play-workflow]');
     const replay = workflow.querySelector<HTMLButtonElement>('[data-replay-step]');
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-    if (!play || !replay) continue;
+    if (!play || !replay || !steps) continue;
 
     let selected = 0;
     let timer: number | undefined;
@@ -65,7 +66,26 @@ const icons = [Code2, Server, Terminal, DatabaseBackup];
     let remaining = duration;
     let deadline = 0;
 
-    function showStage(index: number) {
+    const stepList = steps;
+    const arrows = [...stepList.querySelectorAll<HTMLElement>('.workflow-preview-arrow')];
+    let connectorPulse: Animation | undefined;
+
+    function showStage(index: number, advancing = false) {
+      if (index !== selected) {
+        const forward = advancing || index > selected;
+        stepList.dataset.direction = forward ? 'forward' : 'backward';
+        stepList.dataset.handoff = '';
+        connectorPulse?.cancel();
+        // A connector belongs to the gap between its two adjacent stages.
+        if (!reducedMotion.matches && Math.abs(index - selected) === 1) {
+          const color = buttons[index].parentElement!.style.getPropertyValue('--stage-color');
+          connectorPulse = arrows[Math.min(index, selected)]?.animate([
+            { color: '#9297bd', filter: 'none', offset: 0 },
+            { color, filter: 'drop-shadow(0 0 4px currentColor)', offset: .45 },
+            { color: '#9297bd', filter: 'none', offset: 1 },
+          ], { duration: 320, delay: 25, easing: 'ease-in-out' });
+        }
+      }
       selected = index;
       buttons.forEach((item, i) => item.setAttribute('aria-pressed', String(index === i)));
       scenes.forEach((scene, i) => {
@@ -105,7 +125,7 @@ const icons = [Code2, Server, Terminal, DatabaseBackup];
       timer = window.setTimeout(() => {
         timer = undefined;
         remaining = duration;
-        showStage((selected + 1) % scenes.length);
+        showStage((selected + 1) % scenes.length, true);
         syncPlayback();
       }, remaining);
     }
@@ -135,6 +155,7 @@ const icons = [Code2, Server, Terminal, DatabaseBackup];
     observer.observe(workflow);
 
     reducedMotion.addEventListener('change', () => {
+      connectorPulse?.cancel();
       stopTimer();
       remaining = duration;
       showStage(selected);
