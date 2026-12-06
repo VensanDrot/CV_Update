@@ -30,8 +30,8 @@ Career information is based on [LinkedIn](https://www.linkedin.com/in/vensandrot
 ### Production hosting
 
 The card is enabled at build time with `PUBLIC_SPOTIFY_NOW_PLAYING_URL=/api/now-playing`.
-Mount the Fetch-compatible `nowPlaying(env)` handler from `server/spotify.mjs`
-on that path in your hosting platform. Supply `SPOTIFY_CLIENT_ID`,
+Vercel serves the function in `api/now-playing.js` at that path.
+Supply `SPOTIFY_CLIENT_ID`,
 `SPOTIFY_CLIENT_SECRET`, and `SPOTIFY_REFRESH_TOKEN` as server secrets.
 Authorize your account through Spotify's Authorization Code flow with the
 `user-read-playback-state` scope. Reauthorize when the refresh token expires.
